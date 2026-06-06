@@ -43,7 +43,7 @@
 #define GITHUB_PATH "/s60sc/ESP32_AdBlocker/main"
 #define CUSTOM_FILE_PATH DATA_DIR "/custom" TEXT_EXT
 
-#define STORAGE LittleFS // One of LittleFS or SD_MMC
+#define STORAGE FFat // One of FFat or SD_MMC
 #define RAMSIZE (1024 * 8) 
 #define CHUNKSIZE (1024 * 4)
 #define MIN_RAM 8 // min object size stored in ram instead of PSRAM default is 4096

@@ -27,10 +27,10 @@ static bool use1bitMode = true;
 static int sdmmcFreq = BOARD_MAX_SDMMC_FREQ; // board specific default SD_MMC speed
 #endif
 
-enum fsInd {SDMMC, LITTLEFS, SPIFFSS, TBD};
+enum fsInd {SDMMC, FFATS, SPIFFSS, TBD};
 static fsInd thisFS = TBD; 
-static const char* fsTypes[] = {"SD_MMC", "LittleFS", "SPIFFS", "TBD"};
-static const char* fsPaths[] = {"/sdcard", "/littlefs", "/spiffs"};
+static const char* fsTypes[] = {"SD_MMC", "FFat", "SPIFFS", "TBD"};
+static const char* fsPaths[] = {"/sdcard", "/ffat", "/spiffs"};
 
 // hold sorted list of filenames/folders names in order of newest first
 static std::vector<std::string> fileVec;
@@ -129,7 +129,7 @@ bool startStorage() {
     return res; 
   }
 #endif
-  // One of SPIFFS or LittleFS
+  // One of SPIFFS or FFat
   if (thisFS == TBD) {
 #ifdef _SPIFFS_H_
     if ((fs::SPIFFSFS*)&STORAGE == &SPIFFS) {
@@ -137,18 +137,18 @@ bool startStorage() {
       res = SPIFFS.begin(formatIfMountFailed);
     }
 #endif
-#ifdef _LITTLEFS_H_
-    if ((fs::LittleFSFS*)&STORAGE == &LittleFS) {
-      thisFS = LITTLEFS;
-      res = LittleFS.begin(formatIfMountFailed);
+#ifdef _FFAT_H_
+    if ((fs::F_Fat*)&STORAGE == &FFat) {
+      thisFS = FFATS;
+      res = FFat.begin(formatIfMountFailed);
       // create data folder if not present
-      if (res) LittleFS.mkdir(DATA_DIR);
+      if (res) FFat.mkdir(DATA_DIR);
     }
 #endif
   }
   if (res) {
     // list details of files on file system
-    const char* rootDir = thisFS == LITTLEFS ? DATA_DIR : "/";
+    const char* rootDir = thisFS == FFATS ? DATA_DIR : "/";
     listFolder(rootDir);
   } else {
     snprintf(startupFailure, SF_LEN, STARTUP_FAIL "Failed to mount %s", fsTypes[thisFS]);  

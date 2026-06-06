@@ -38,7 +38,7 @@
 #if (!CONFIG_IDF_TARGET_ESP32C3 && !CONFIG_IDF_TARGET_ESP32S2)
 #include <SD_MMC.h>
 #endif
-#include <LittleFS.h>
+#include <FFat.h>
 #include <sstream>
 #include <Update.h>
 #include <WiFi.h>
